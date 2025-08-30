@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Verification - A Dollar for the World</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .verification-page {
+            padding: 8rem 0 4rem;
+            background: #f9fafb;
+            min-height: 100vh;
+        }
+        .verification-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .verification-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .verification-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .verification-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        .verification-banner {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .verification-banner h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .verification-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .verification-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .verification-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .verification-section h2 i {
+            color: #059669;
+        }
+        .verification-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 2rem 0 1rem;
+        }
+        .verification-section p {
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .verification-section ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        .verification-section li {
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .charity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .charity-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #059669;
+            transition: transform 0.3s ease;
+        }
+        .charity-card:hover {
+            transform: translateY(-5px);
+        }
+        .charity-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .charity-card h4 i {
+            color: #059669;
+        }
+        .charity-card .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .charity-card .rating .stars {
+            color: #fbbf24;
+        }
+        .charity-card .rating .score {
+            font-weight: 600;
+            color: #059669;
+        }
+        .verification-badge {
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .verification-badge i {
+            color: #059669;
+        }
+        .criteria-section {
+            background: #f0f9ff;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #2563eb;
+            margin: 2rem 0;
+        }
+        .criteria-section h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .criteria-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .criteria-item i {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .criteria-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .criteria-item p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin: 0;
+        }
+        .warning-box {
+            background: #fef3c7;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #f59e0b;
+            margin: 1.5rem 0;
+        }
+        .warning-box p {
+            margin: 0;
+            color: #92400e;
+            font-weight: 500;
+        }
+        .success-box {
+            background: #ecfdf5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #10b981;
+            margin: 1.5rem 0;
+        }
+        .success-box p {
+            margin: 0;
+            color: #065f46;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>A Dollar for the World</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+                <li><a href="index.html#charities" class="nav-link">Charities</a></li>
+                <li><a href="index.html#impact" class="nav-link">Impact</a></li>
+                <li><a href="index.html#donate" class="nav-link donate-btn">Donate Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="verification-page">
+        <div class="verification-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+            
+            <div class="verification-header">
+                <h1>Charity Verification</h1>
+                <p>Ensuring every charity meets our highest standards</p>
+            </div>
+
+            <div class="verification-banner">
+                <h2><i class="fas fa-shield-check"></i> Rigorous Verification Process</h2>
+                <p>Every charity partner undergoes comprehensive verification to ensure your donations make maximum impact.</p>
+            </div>
+
+            <div class="verification-section">
+                <h2><i class="fas fa-clipboard-check"></i> Our Verification Process</h2>
+                <p>We maintain the highest standards for charity verification. Every organization in our network undergoes a rigorous multi-step verification process to ensure they meet our criteria for transparency, impact, and financial responsibility.</p>
+                
+                <div class="criteria-section">
+                    <h3>Verification Criteria</h3>
+                    <div class="criteria-grid">
+                        <div class="criteria-item">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Legal Status</h4>
+                            <p>Valid 501(c)(3) nonprofit status and current registration</p>
+                        </div>
+                        <div class="criteria-item">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Financial Health</h4>
+                            <p>Strong financial ratings and transparent reporting</p>
+                        </div>
+                        <div class="criteria-item">
+                            <i class="fas fa-bullseye"></i>
+                            <h4>Impact Metrics</h4>
+                            <p>Measurable outcomes and proven program effectiveness</p>
+                        </div>
+                        <div class="criteria-item">
+                            <i class="fas fa-eye"></i>
+                            <h4>Transparency</h4>
+                            <p>Open financial reporting and program documentation</p>
+                        </div>
+                        <div class="criteria-item">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Governance</h4>
+                            <p>Strong leadership and ethical management practices</p>
+                        </div>
+                        <div class="criteria-item">
+                            <i class="fas fa-globe"></i>
+                            <h4>Global Reach</h4>
+                            <p>Demonstrated ability to create meaningful change</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="verification-section">
+                <h2><i class="fas fa-heart"></i> Verified Charity Partners</h2>
+                <p>All our charity partners have passed our comprehensive verification process and maintain ongoing compliance with our standards.</p>
+                
+                <div class="charity-grid">
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-utensils"></i> Feeding America</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.8/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Hunger relief and food security</p>
+                        <p><strong>Impact:</strong> 2.3M meals provided annually</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                    
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-graduation-cap"></i> UNICEF</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.9/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Children's education and development</p>
+                        <p><strong>Impact:</strong> 45K children educated</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                    
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-heartbeat"></i> Doctors Without Borders</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.7/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Medical care and healthcare access</p>
+                        <p><strong>Impact:</strong> 78K lives saved</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                    
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-leaf"></i> The Nature Conservancy</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.6/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Environmental conservation</p>
+                        <p><strong>Impact:</strong> 156K trees planted</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                    
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-tint"></i> charity: water</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.8/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Clean water access</p>
+                        <p><strong>Impact:</strong> 1.2M people served</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                    
+                    <div class="charity-card">
+                        <div class="verification-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Partner
+                        </div>
+                        <h4><i class="fas fa-home"></i> Habitat for Humanity</h4>
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="score">4.5/5</span>
+                        </div>
+                        <p><strong>Focus:</strong> Affordable housing</p>
+                        <p><strong>Impact:</strong> 12K families housed</p>
+                        <p><strong>Rating:</strong> 4-star Charity Navigator</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="verification-section">
+                <h2><i class="fas fa-search"></i> Ongoing Monitoring</h2>
+                <p>Verification is not a one-time process. We continuously monitor our charity partners to ensure they maintain our high standards.</p>
+                
+                <h3>Regular Reviews</h3>
+                <ul>
+                    <li><strong>Annual Audits:</strong> Comprehensive financial and program reviews</li>
+                    <li><strong>Quarterly Reports:</strong> Impact metrics and financial updates</li>
+                    <li><strong>Spot Checks:</strong> Random verification of program activities</li>
+                    <li><strong>Donor Feedback:</strong> Monitoring of donor satisfaction and concerns</li>
+                </ul>
+                
+                <div class="success-box">
+                    <p><i class="fas fa-check-circle"></i> <strong>Current Status:</strong> All 6 charity partners maintain full compliance with our verification standards</p>
+                </div>
+            </div>
+
+            <div class="verification-section">
+                <h2><i class="fas fa-exclamation-triangle"></i> What Happens If Standards Aren't Met?</h2>
+                <p>If a charity partner fails to meet our ongoing standards, we take immediate action to protect our donors and ensure continued impact.</p>
+                
+                <div class="warning-box">
+                    <p><i class="fas fa-info-circle"></i> <strong>Removal Process:</strong> Charities that fail to meet standards are immediately removed from our platform and all pending donations are redirected to verified partners.</p>
+                </div>
+                
+                <h3>Removal Criteria</h3>
+                <ul>
+                    <li>Loss of 501(c)(3) status</li>
+                    <li>Financial mismanagement or fraud</li>
+                    <li>Failure to provide impact reports</li>
+                    <li>Poor donor satisfaction ratings</li>
+                    <li>Violation of ethical standards</li>
+                </ul>
+            </div>
+
+            <div class="verification-section">
+                <h2><i class="fas fa-question-circle"></i> Questions About Our Verification Process?</h2>
+                <p>We're committed to transparency in our verification process. Contact us for more detailed information about our standards or specific charity partners.</p>
+                
+                <div class="criteria-section">
+                    <h3>Contact Our Verification Team</h3>
+                    <p><strong>Email:</strong> adollarfortheworld.info@gmail.com</p>
+                    <p><strong>Subject Line:</strong> "Charity Verification Inquiry"</p>
+                    <p>We provide detailed verification reports and are happy to answer any questions about our charity partners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>A Dollar for the World</h3>
+                    <p>Making a difference, one dollar at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#story">Our Story</a></li>
+                        <li><a href="index.html#charities">Charities</a></li>
+                        <li><a href="index.html#impact">Impact</a></li>
+                        <li><a href="index.html#donate">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Transparency</h4>
+                    <ul>
+                        <li><a href="financial-reports.html">Financial Reports</a></li>
+                        <li><a href="charity-verification.html">Charity Verification</a></li>
+                        <li><a href="impact-reports.html">Impact Reports</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> adollarfortheworld.info@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 1-800-DOLLAR-1</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 A Dollar for the World. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

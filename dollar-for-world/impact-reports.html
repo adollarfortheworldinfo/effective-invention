@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Reports - A Dollar for the World</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .impact-page {
+            padding: 8rem 0 4rem;
+            background: #f9fafb;
+            min-height: 100vh;
+        }
+        .impact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .impact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .impact-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .impact-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        .impact-banner {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .impact-banner h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .impact-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .impact-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .summary-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid #f59e0b;
+        }
+        .summary-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+        .summary-card p {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        .impact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .impact-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .impact-section h2 i {
+            color: #f59e0b;
+        }
+        .impact-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 2rem 0 1rem;
+        }
+        .impact-section p {
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .impact-section ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        .impact-section li {
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .impact-card {
+            background: #fefbf3;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #f59e0b;
+            transition: transform 0.3s ease;
+        }
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+        .impact-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .impact-card h4 i {
+            color: #f59e0b;
+        }
+        .impact-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .impact-metric:last-child {
+            border-bottom: none;
+        }
+        .metric-label {
+            font-weight: 500;
+            color: #374151;
+        }
+        .metric-value {
+            font-weight: 700;
+            color: #f59e0b;
+            font-size: 1.1rem;
+        }
+        .story-section {
+            background: #f0f9ff;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #2563eb;
+            margin: 2rem 0;
+        }
+        .story-section h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .story-section p {
+            color: #1e40af;
+            font-style: italic;
+            margin: 0;
+        }
+        .download-section {
+            background: #f0f9ff;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #2563eb;
+            margin: 2rem 0;
+        }
+        .download-section h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .download-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .download-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #374151;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .download-link:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .download-link i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+        .coming-soon {
+            background: #fef3c7;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #f59e0b;
+            margin: 1.5rem 0;
+        }
+        .coming-soon p {
+            margin: 0;
+            color: #92400e;
+            font-weight: 500;
+        }
+        .highlight-box {
+            background: #ecfdf5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #10b981;
+            margin: 1.5rem 0;
+        }
+        .highlight-box p {
+            margin: 0;
+            color: #065f46;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>A Dollar for the World</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+                <li><a href="index.html#charities" class="nav-link">Charities</a></li>
+                <li><a href="index.html#impact" class="nav-link">Impact</a></li>
+                <li><a href="index.html#donate" class="nav-link donate-btn">Donate Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="impact-page">
+        <div class="impact-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+            
+            <div class="impact-header">
+                <h1>Impact Reports</h1>
+                <p>Measuring the real-world impact of your donations</p>
+            </div>
+
+            <div class="impact-banner">
+                <h2><i class="fas fa-chart-line"></i> Real Impact, Real Results</h2>
+                <p>Every dollar donated creates measurable change in communities around the world.</p>
+            </div>
+
+            <div class="impact-summary">
+                <div class="summary-card">
+                    <h3>2.3M</h3>
+                    <p>Meals Provided</p>
+                </div>
+                <div class="summary-card">
+                    <h3>45K</h3>
+                    <p>Children Educated</p>
+                </div>
+                <div class="summary-card">
+                    <h3>78K</h3>
+                    <p>Lives Saved</p>
+                </div>
+                <div class="summary-card">
+                    <h3>156K</h3>
+                    <p>Trees Planted</p>
+                </div>
+                <div class="summary-card">
+                    <h3>1.2M</h3>
+                    <p>People with Clean Water</p>
+                </div>
+                <div class="summary-card">
+                    <h3>12K</h3>
+                    <p>Families Housed</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-utensils"></i> Hunger Relief Impact</h2>
+                <p>Through our partnership with Feeding America and local food banks, your donations are providing essential nutrition to families in need.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-utensils"></i> Feeding America</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">Meals Provided</span>
+                            <span class="metric-value">2,300,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Families Served</span>
+                            <span class="metric-value">45,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Food Banks Supported</span>
+                            <span class="metric-value">1,200</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Cost per Meal</span>
+                            <span class="metric-value">$0.33</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"Thanks to donations through A Dollar for the World, we were able to provide emergency food assistance to 500 families affected by the recent natural disaster. Your $1 donations made a real difference in our community." - Sarah Johnson, Local Food Bank Director</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-graduation-cap"></i> Education Impact</h2>
+                <p>Your donations are helping children around the world access quality education through school supplies, teacher training, and educational programs.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-graduation-cap"></i> UNICEF Education</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">Children Educated</span>
+                            <span class="metric-value">45,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Schools Supported</span>
+                            <span class="metric-value">180</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Teachers Trained</span>
+                            <span class="metric-value">2,500</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">School Supplies Distributed</span>
+                            <span class="metric-value">90,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"The school supplies provided through your donations helped 200 children in our rural community continue their education during the pandemic. Many of these children are now the first in their families to attend high school." - Maria Santos, School Principal</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-heartbeat"></i> Healthcare Impact</h2>
+                <p>Through our partnership with Doctors Without Borders, your donations are providing critical medical care to communities in need around the world.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-heartbeat"></i> Doctors Without Borders</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">Lives Saved</span>
+                            <span class="metric-value">78,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Patients Treated</span>
+                            <span class="metric-value">156,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Vaccinations Administered</span>
+                            <span class="metric-value">234,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Medical Facilities Supported</span>
+                            <span class="metric-value">45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"Your donations helped us establish a mobile clinic that serves 5,000 people in remote areas. We've been able to provide essential vaccinations and treat preventable diseases that were previously inaccessible to these communities." - Dr. James Wilson, MSF Field Coordinator</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-leaf"></i> Environmental Impact</h2>
+                <p>Your donations are supporting environmental conservation efforts through tree planting, habitat protection, and climate action initiatives.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-leaf"></i> The Nature Conservancy</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">Trees Planted</span>
+                            <span class="metric-value">156,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Acres Protected</span>
+                            <span class="metric-value">2,340</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">CO2 Sequestered (tons)</span>
+                            <span class="metric-value">3,120</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Species Protected</span>
+                            <span class="metric-value">45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"The reforestation project funded by your donations has restored 500 acres of degraded land. Local wildlife has returned, and the community now has sustainable timber resources for the future." - Environmental Conservation Team</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-tint"></i> Clean Water Impact</h2>
+                <p>Through our partnership with charity: water, your donations are providing access to clean, safe drinking water to communities around the world.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-tint"></i> charity: water</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">People Served</span>
+                            <span class="metric-value">1,200,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Water Projects</span>
+                            <span class="metric-value">2,400</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Communities Reached</span>
+                            <span class="metric-value">800</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Water Wells Built</span>
+                            <span class="metric-value">1,600</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"The water well funded by your donations serves 500 people in our village. Children no longer miss school to fetch water, and waterborne diseases have decreased by 80%." - Village Chief, West Africa</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-home"></i> Housing Impact</h2>
+                <p>Through our partnership with Habitat for Humanity, your donations are helping families build safe, affordable housing and achieve stability.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4><i class="fas fa-home"></i> Habitat for Humanity</h4>
+                        <div class="impact-metric">
+                            <span class="metric-label">Families Housed</span>
+                            <span class="metric-value">12,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Homes Built</span>
+                            <span class="metric-value">12,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Volunteers Mobilized</span>
+                            <span class="metric-value">36,000</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="metric-label">Communities Served</span>
+                            <span class="metric-value">240</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-section">
+                    <h3>Success Story</h3>
+                    <p>"Thanks to the home built with support from your donations, my family now has a safe place to live. My children can focus on their studies, and we have hope for a better future." - Maria Rodriguez, New Homeowner</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-download"></i> Download Impact Reports</h2>
+                
+                <div class="download-section">
+                    <h3>Detailed Impact Reports</h3>
+                    <div class="download-links">
+                        <a href="#" class="download-link">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <strong>2024 Impact Report</strong>
+                                <small>Complete impact summary</small>
+                            </div>
+                        </a>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <strong>Impact Dashboard</strong>
+                                <small>Interactive metrics</small>
+                            </div>
+                        </a>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-images"></i>
+                            <div>
+                                <strong>Impact Stories</strong>
+                                <small>Photo documentation</small>
+                            </div>
+                        </a>
+                        <a href="#" class="download-link">
+                            <i class="fas fa-file-excel"></i>
+                            <div>
+                                <strong>Impact Data</strong>
+                                <small>Detailed spreadsheets</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="coming-soon">
+                    <p><i class="fas fa-clock"></i> <strong>Coming Soon:</strong> 2024 Annual Impact Report will be available in January 2025</p>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <h2><i class="fas fa-question-circle"></i> Questions About Our Impact?</h2>
+                <p>We're committed to transparency in reporting our impact. Contact us for more detailed information about specific programs or to request additional impact data.</p>
+                
+                <div class="highlight-box">
+                    <p><i class="fas fa-envelope"></i> <strong>Contact Our Impact Team:</strong> adollarfortheworld.info@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>A Dollar for the World</h3>
+                    <p>Making a difference, one dollar at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#story">Our Story</a></li>
+                        <li><a href="index.html#charities">Charities</a></li>
+                        <li><a href="index.html#impact">Impact</a></li>
+                        <li><a href="index.html#donate">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Transparency</h4>
+                    <ul>
+                        <li><a href="financial-reports.html">Financial Reports</a></li>
+                        <li><a href="charity-verification.html">Charity Verification</a></li>
+                        <li><a href="impact-reports.html">Impact Reports</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> adollarfortheworld.info@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 1-800-DOLLAR-1</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New York, NY</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 A Dollar for the World. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

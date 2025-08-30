@@ -1,0 +1,26 @@
+{
+  "name": "dollar-for-world",
+  "version": "1.0.0",
+  "description": "A Dollar for the World - Making a difference with just $1",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Static site - no server needed'",
+    "dev": "echo 'Static site - no server needed'",
+    "build": "echo 'No build step required'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "charity",
+    "donation",
+    "stripe",
+    "nonprofit",
+    "social-impact"
+  ],
+  "author": "A Dollar for the World",
+  "license": "MIT",
+  "dependencies": {
+    "stripe": "^14.5.0"
+  },
+  "devDependencies": {},
+  "engines": {}
+}
